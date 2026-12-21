@@ -105,6 +105,8 @@ Netlify deploys the repository root (`publish = "."`). There is no build command
 - A permanent redirect from `www.infoteklogistics.com` to `infoteklogistics.com`.
 - Security headers on every response: `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy` and `Permissions-Policy`.
 
+**Keep this repository public.** Netlify's free plan does not deploy from a private repository that an organization owns. Making this repository private stops every deploy until it is public again or the Netlify team moves to a paid plan. This happened on 2026-12-21: the build was skipped with "organization-owned private repository detected". After changing visibility, push a commit so Netlify picks up the new setting.
+
 To roll back, open the Netlify dashboard, choose Deploys, pick the last good deploy and publish it. Then revert the change in Git so the repository and the live site match.
 
 ## Making changes
@@ -135,6 +137,12 @@ Run this before merging anything that changes content or structure.
 ## Security
 
 This repository is public. Treat everything in it as published.
+
+Safeguards switched on (2026-12-21):
+
+- **Branch protection on `main`:** changes need a pull request; force-pushes and branch deletion are blocked.
+- **GitHub secret scanning and push protection:** a push that contains a recognised credential is blocked.
+
 
 - Never commit passwords, API keys, tokens or customer data.
 - The Google Sheet address in `site.js` is visible to anyone, as all browser code is. The script behind it must accept only the expected fields and must never return data.

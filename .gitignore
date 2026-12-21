@@ -1,0 +1,18 @@
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Netlify local folder
+.netlify/
+
+# Secrets and local settings: never commit these
+.env
+.env.*
+*.pem
+*.key
